@@ -381,11 +381,9 @@ describe('Board', () => {
             expect(wrapper.find('[weekday=Friday] button.create-growth-session').exists(), failFuture).toBe(true);
         });
 
-        it('shows a creation form pre-populated with data from some growth session when I click in some copy button', async () => {
-            // The copy button only renders on sessions the authenticated user owns, so mount as one of the owners.
+        it('prefills the creation form when a member copies another member’s session', async () => {
             const matchingSession = growthSessionsThisWeek.allGrowthSessions[0];
-            wrapper = mount(Board, { propsData: { user: { ...matchingSession.owner, is_vehikl_member: true } } });
-            await flushPromises();
+            expect(matchingSession.isOwner(authVehiklUser)).toBe(false);
 
             const title = matchingSession.title;
             const targetedGrowthSession = wrapper.findAllComponents(GrowthSessionCard).find((card) => card.find('h3').text() === title)!;

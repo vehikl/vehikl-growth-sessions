@@ -62,7 +62,7 @@ function canAddToCalendar(session: GrowthSession): boolean {
 }
 
 function hasFooter(session: GrowthSession): boolean {
-    return actionsFor(session).length > 0 || canAddToCalendar(session) || session.isOwner(props.user);
+    return !!props.user?.is_vehikl_member || actionsFor(session).length > 0 || canAddToCalendar(session);
 }
 
 /** The day view gives its actions more room than a card does; the choosing is shared, the dressing is not. */
@@ -274,7 +274,7 @@ const timeSlots = computed<ITimeSlot[]>(() =>
                                     <i aria-hidden="true" class="fa fa-calendar text-sm"></i>
                                 </a>
                                 <button
-                                    v-if="session.isOwner(user)"
+                                    v-if="user?.is_vehikl_member"
                                     type="button"
                                     class="copy-button gs-text-muted transition-smooth hover:text-gs-accent inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md leading-none"
                                     title="Duplicate"

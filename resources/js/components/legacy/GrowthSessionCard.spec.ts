@@ -399,9 +399,9 @@ describe('GrowthSessionCard', () => {
         expect(wrapper.find('.copy-button').exists()).toBe(false);
     });
 
-    it('does not display the copy button to a vehikl member who does not own the growth session', () => {
+    it('displays the copy button to a vehikl member who does not own the growth session', () => {
         wrapper = mount(GrowthSessionCard, { props: { growthSession: growthSessionData, user: attendee } });
-        expect(wrapper.find('.copy-button').exists()).toBe(false);
+        expect(wrapper.find('.copy-button').exists()).toBe(true);
     });
 
     it('Emits a copy-requested event when the owner clicks the copy button', () => {
