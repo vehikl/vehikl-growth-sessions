@@ -288,10 +288,10 @@ describe('DayView', () => {
         expect((wrapper.emitted('delete-requested')?.[0]?.[0] as GrowthSession).id).toBe(session.id);
     });
 
-    it('emits copy-requested with the session when the owner clicks the copy button', async () => {
+    it('emits copy-requested when a member copies another person’s session', async () => {
         const session = makeSession();
         const wrapper = mount(DayView, {
-            props: { days, selectedIndex: 1, sessions: [session], currentLabel: 'THU', user: owner },
+            props: { days, selectedIndex: 1, sessions: [session], currentLabel: 'THU', user: vehiklUser },
         });
 
         await wrapper.find('.copy-button').trigger('click');
@@ -299,9 +299,9 @@ describe('DayView', () => {
         expect((wrapper.emitted('copy-requested')?.[0]?.[0] as GrowthSession).id).toBe(session.id);
     });
 
-    it('hides the copy button from everyone but the owner', () => {
+    it('hides the copy button from guests', () => {
         const wrapper = mount(DayView, {
-            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU', user: vehiklUser },
+            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU' },
         });
 
         expect(wrapper.find('.copy-button').exists()).toBe(false);
@@ -328,16 +328,16 @@ describe('DayView', () => {
     it('drops the footer rule entirely when a finished session leaves nothing to act on', () => {
         finishTheSession();
         const wrapper = mount(DayView, {
-            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU', user: vehiklUser },
+            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU' },
         });
 
         expect(wrapper.find('.session-footer').exists()).toBe(false);
     });
 
-    it('keeps the footer on a finished session the owner can still copy', () => {
+    it('keeps the copy button available to a member on someone else’s finished session', () => {
         finishTheSession();
         const wrapper = mount(DayView, {
-            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU', user: owner },
+            props: { days, selectedIndex: 1, sessions: [makeSession()], currentLabel: 'THU', user: vehiklUser },
         });
 
         expect(wrapper.find('.session-footer').exists()).toBe(true);

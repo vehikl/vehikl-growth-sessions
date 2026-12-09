@@ -19,7 +19,6 @@ const emit = defineEmits(['growth-session-updated', 'delete-requested', 'edit-re
 const { getInitials } = useInitials();
 
 const isDraggable = computed<boolean>(() => !!props.user && props.growthSession.canEditOrDelete(props.user));
-const isOwner = computed<boolean>(() => props.growthSession.isOwner(props.user));
 const status = computed(() => sessionStatus(props.growthSession));
 const statusColor = computed(() => statusMeta(status.value).color);
 const ownerName = computed(() => props.growthSession.ownerName);
@@ -163,7 +162,7 @@ async function onDeleteClicked() {
                     <i aria-hidden="true" class="fa fa-calendar text-sm"></i>
                 </a>
                 <button
-                    v-if="isOwner"
+                    v-if="user?.is_vehikl_member"
                     type="button"
                     class="copy-button gs-text-muted transition-smooth hover:text-gs-accent inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md leading-none"
                     title="Duplicate"
